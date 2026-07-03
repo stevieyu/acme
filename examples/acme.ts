@@ -28,9 +28,9 @@ const client = new AcmeClient({
 
 // 2. 签发证书（DNS 提供商在签发时传入）
 const cert = await client.issue({
-  dnsSettleMs: 1000,
+  dnsSettleMs: 2000,
   propagationIntervalMs: 1000,
-  domains: ["ae5.stvcf.ggff.net"],
+  domains: ["ae6.stvcf.ggff.net"],
   dns: getProvider("cf", { token }),
   keyType: "ec-256", // 可选，默认 ec-256，也支持 rsa-2048
 });
