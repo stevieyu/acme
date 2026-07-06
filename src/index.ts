@@ -22,3 +22,4 @@ export { HmacProviderBase } from './dnsapi/base-hmac.ts'
 export { XmlProviderBase } from './dnsapi/base-xml.ts'
 
 export { resolveDns01Challenge } from './dns/resolver.ts'
+export { googleServiceAccountToEab } from './util/googleServiceAccountToEab.ts'
