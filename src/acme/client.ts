@@ -275,7 +275,7 @@ export class AcmeClient {
     // acme.sh L5470-5523: poll order status if still processing
     // ponytail: finalize response may already contain valid status + certificate URL
     if (finalizedOrder.status === 'processing') {
-      const Le_LinkOrder = order.finalize.replace(/\/finalize\/?$/, '')
+      const Le_LinkOrder = order.finalize.replace(/\/finalize(\/|$)/, '/order$1')
       this.logger.info('order is processing, polling for completion...')
       finalizedOrder = await _pollOrderStatus(http, Le_LinkOrder, account.privateKey, account.kid, {
         timeoutMs: 120_000, intervalMs: 2000,
